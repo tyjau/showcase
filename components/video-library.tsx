@@ -28,6 +28,19 @@ const duree = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
  */
 export function VideoLibrary({ lang, dict, videos }: { lang: string; dict: Dict; videos: VideoPubliee[] }) {
   const [open, setOpen] = useState<VideoPubliee | null>(null);
+  // La ZONE LISIBLE sous la vidéo (PO, 24/11) : chapitre et phrase de l'étape en cours, dans la langue de la page, lus dans les
+  // pistes en mode « hidden » (le texte s'affiche sous l'image, pas dans l'image).
+  const [zone, setZone] = useState<{ chapitre: string; phrase: string }>({ chapitre: "", phrase: "" });
+  const brancherLesPistes = (v: HTMLVideoElement) => {
+    for (const t of Array.from(v.textTracks)) {
+      t.mode = "hidden";
+      t.oncuechange = () => {
+        const c = t.activeCues && (t.activeCues[0] as VTTCue | undefined);
+        if (!c) return;
+        setZone((z) => (t.kind === "chapters" ? { ...z, chapitre: c.text } : { ...z, phrase: c.text }));
+      };
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +67,7 @@ export function VideoLibrary({ lang, dict, videos }: { lang: string; dict: Dict;
             key={v.id}
             type="button"
             data-video={v.id}
-            onClick={() => setOpen(v)}
+            onClick={() => { setZone({ chapitre: "", phrase: v.description }); setOpen(v); }}
             className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface text-left transition hover:-translate-y-1 hover:shadow-sm"
           >
             <div
@@ -108,10 +121,16 @@ export function VideoLibrary({ lang, dict, videos }: { lang: string; dict: Dict;
               playsInline
               preload="metadata"
               crossOrigin="anonymous"
-              className="w-full rounded-xl border border-white/10 bg-black shadow-2xl"
+              onLoadedMetadata={(e) => brancherLesPistes(e.currentTarget)}
+              className="w-full rounded-t-xl border border-white/10 bg-black shadow-2xl"
             >
               {open.piste && <track kind="subtitles" src={open.piste} srcLang={lang} label={dict.subtitles} default />}
+              {open.chapitres && <track kind="chapters" src={open.chapitres} srcLang={lang} />}
             </video>
+            <div data-video-zone aria-live="polite" className="min-h-[76px] rounded-b-xl border border-t-0 border-white/10 bg-white/95 px-5 py-3 text-[#0E2841]">
+              {zone.chapitre && <p className="text-[11px] font-bold uppercase tracking-wide text-[#156082]">{zone.chapitre}</p>}
+              <p className="text-[16px] leading-snug">{zone.phrase}</p>
+            </div>
           </div>
         </div>
       )}

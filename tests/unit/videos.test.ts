@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adresse, videosPubliables } from "@/lib/videos";
+import { BASE_PAR_DEFAUT, adresse, videosPubliables } from "@/lib/videos";
 
 // Le catalogue unique des vidéos (spec F-0047), lu au build : chaque règle épinglée dans les deux sens.
 const BASE = "https://medias.exemple/skyrh/medias/";
@@ -8,7 +8,7 @@ const entree = (o: Record<string, unknown> = {}) => ({
   titre: { fr: "Déclarer une note de frais", en: "Submitting an expense claim" },
   description: { fr: "Depuis votre portail.", en: "From your portal." },
   modules: ["WAGE"], duree_s: 74.4, filmee_le: "2026-11-20", fichier: "notes-de-frais.abcd1234.webm",
-  affiche: "notes-de-frais.entete.png", pistes: { fr: "notes-de-frais.fr.vtt", en: "notes-de-frais.en.vtt" },
+  affiche: "notes-de-frais.entete.png", pistes: { fr: "notes-de-frais.fr.vtt", en: "notes-de-frais.en.vtt" }, chapitres: { fr: "notes-de-frais.chapitres.fr.vtt" },
   retiree: false, en_retard: null, ...o,
 });
 const cat = (videos: Record<string, unknown>) => ({ format: 1, videos });
@@ -38,6 +38,16 @@ describe("videosPubliables", () => {
     expect(videosPubliables(null, BASE, "fr", JOUR)).toEqual([]);
     expect(videosPubliables({ format: 2, videos: { a: entree() } }, BASE, "fr", JOUR)).toEqual([]);
     expect(videosPubliables(cat({ "Mauvais_Id": entree() }), BASE, "fr", JOUR)).toEqual([]);
+  });
+});
+
+describe("hôte des médias", () => {
+  it("par défaut : le dossier PUBLIC du site de doc (décision du PO du 24/11), en https", () => {
+    expect(BASE_PAR_DEFAUT).toMatch(/^https:\/\/.+\/medias\/$/);
+  });
+  it("les chapitres de la langue, sinon du français (zone lisible)", () => {
+    const [v] = videosPubliables(cat({ "notes-de-frais": entree() }), BASE, "en", JOUR);
+    expect(v.chapitres).toBe("https://medias.exemple/skyrh/medias/notes-de-frais.chapitres.fr.vtt");
   });
 });
 

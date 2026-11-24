@@ -18,6 +18,7 @@ export type EntreeDeCatalogue = {
   fichier?: string;
   affiche?: string | null;
   pistes?: Textes;
+  chapitres?: Textes;
   retiree?: boolean;
   en_retard?: { depuis: string; motif?: string } | null;
 };
@@ -31,8 +32,12 @@ export type VideoPubliee = {
   src: string;
   affiche: string | null;
   piste: string | null;
+  chapitres: string | null;
   filmeeLe: string;
 };
+
+/** L'hôte des médias (décision du PO du 2026-11-24) : le dossier PUBLIC du site de documentation. La variable prime. */
+export const BASE_PAR_DEFAUT = "https://rh.ikwhat.com/skyrh/docs-staging/medias/";
 
 const JOUR_MS = 86_400_000;
 
@@ -64,6 +69,7 @@ export function videosPubliables(catalogue: unknown, base: string, langue: Langu
       src: adresse(base, e.fichier) ?? "",
       affiche: adresse(base, e.affiche),
       piste: adresse(base, e.pistes?.[langue] || e.pistes?.fr),
+      chapitres: adresse(base, e.chapitres?.[langue] || e.chapitres?.fr),
       filmeeLe: String(e.filmee_le),
     }))
     .filter((v) => v.src && v.titre)
@@ -72,7 +78,7 @@ export function videosPubliables(catalogue: unknown, base: string, langue: Langu
 
 /** Lu UNE fois par build (exportation statique) ; 5 s au plus ; tout échec = aucune vidéo. */
 export async function lireVideos(langue: Langue): Promise<VideoPubliee[]> {
-  const base = (process.env.SHOWCASE_VIDEOS_BASE ?? "").trim();
+  const base = (process.env.SHOWCASE_VIDEOS_BASE ?? BASE_PAR_DEFAUT).trim();
   if (!/^https:\/\//.test(base)) return [];
   try {
     const res = await fetch(adresse(base, "catalogue.json")!, { signal: AbortSignal.timeout(5000), cache: "force-cache" });
