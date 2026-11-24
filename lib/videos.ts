@@ -16,7 +16,10 @@ export type EntreeDeCatalogue = {
   duree_s?: number;
   filmee_le?: string;
   fichier?: string;
+  /** Une vidéo PAR LANGUE (PO, 24/11 : l'interface filmée suit la langue) ; `fichier` reste le repli (français). */
+  fichiers?: Textes;
   affiche?: string | null;
+  affiches?: Textes;
   pistes?: Textes;
   chapitres?: Textes;
   retiree?: boolean;
@@ -66,8 +69,8 @@ export function videosPubliables(catalogue: unknown, base: string, langue: Langu
       description: texte(e.description),
       modules: Array.isArray(e.modules) ? e.modules : [],
       dureeS: Math.round(Number(e.duree_s) || 0),
-      src: adresse(base, e.fichier) ?? "",
-      affiche: adresse(base, e.affiche),
+      src: adresse(base, e.fichiers?.[langue] || e.fichiers?.fr || e.fichier) ?? "",
+      affiche: adresse(base, e.affiches?.[langue] || e.affiches?.fr || e.affiche),
       piste: adresse(base, e.pistes?.[langue] || e.pistes?.fr),
       chapitres: adresse(base, e.chapitres?.[langue] || e.chapitres?.fr),
       filmeeLe: String(e.filmee_le),

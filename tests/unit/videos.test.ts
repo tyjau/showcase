@@ -41,6 +41,17 @@ describe("videosPubliables", () => {
   });
 });
 
+describe("une vidéo par langue", () => {
+  it("la vidéo et l'affiche de la langue de la page, sinon le français, sinon le fichier de repli", () => {
+    const e = entree({ fichiers: { fr: "v.fr.webm", en: "v.en.webm" }, affiches: { fr: "a.fr.png" } });
+    const [en] = videosPubliables(cat({ "notes-de-frais": e }), BASE, "en", JOUR);
+    expect(en.src).toBe("https://medias.exemple/skyrh/medias/v.en.webm");
+    expect(en.affiche).toBe("https://medias.exemple/skyrh/medias/a.fr.png");
+    const [fr] = videosPubliables(cat({ "notes-de-frais": entree() }), BASE, "fr", JOUR);
+    expect(fr.src).toBe("https://medias.exemple/skyrh/medias/notes-de-frais.abcd1234.webm");
+  });
+});
+
 describe("hôte des médias", () => {
   it("par défaut : le dossier PUBLIC du site de doc (décision du PO du 24/11), en https", () => {
     expect(BASE_PAR_DEFAUT).toMatch(/^https:\/\/.+\/medias\/$/);
