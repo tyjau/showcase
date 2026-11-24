@@ -221,23 +221,13 @@
     "eyebrow": "Webinaires & démos",
     "title": "La vidéothèque SkyRH",
     "lead": "Sessions live, démos produit et replays — pour prendre en main chaque module à votre rythme.",
-    "categories": ["Tous", "Démos produit", "Paie & conformité", "RH & talents", "Onboarding"],
-    "liveBadge": "En direct",
-    "replayBadge": "Replay",
     "watch": "Regarder",
-    "register": "S'inscrire",
-    "minutes": "min",
     "ctaTitle": "Une prochaine session live vous intéresse ?",
     "ctaLead": "Inscrivez-vous et recevez le lien — ou demandez une démo privée pour votre équipe.",
     "ctaButton": "Demander une démo",
-    "videos": [
-      { "title": "Clôturer la paie en 4 minutes avec SkyEngine", "category": "Paie & conformité", "duration": 28, "date": "12 juin 2026", "presenter": "Awa Diallo · Product", "live": true },
-      { "title": "Tour produit complet : de l'embauche à la paie", "category": "Démos produit", "duration": 42, "date": "4 juin 2026", "presenter": "Marc Rossi · Solutions", "live": false },
-      { "title": "Conformité CEMAC & OHADA : ce qui change en 2026", "category": "Paie & conformité", "duration": 35, "date": "28 mai 2026", "presenter": "Fatou N'Diaye · Conformité", "live": false },
-      { "title": "Recrutement & CVthèque : du besoin à la signature", "category": "RH & talents", "duration": 24, "date": "21 mai 2026", "presenter": "Jean-Marc Obiang · Talent", "live": false },
-      { "title": "Configurer votre espace en 15 minutes", "category": "Onboarding", "duration": 16, "date": "14 mai 2026", "presenter": "Sofia Almeida · Onboarding", "live": false },
-      { "title": "Self-service employé : réduire 80 % des tickets RH", "category": "RH & talents", "duration": 19, "date": "7 mai 2026", "presenter": "Daniel Brandt · Customer", "live": false }
-    ]
+    "empty": "Les démonstrations vidéo de SkyRH arrivent bientôt. En attendant, demandez une démo en direct.",
+    "close": "Fermer",
+    "subtitles": "Sous-titres"
   },
   "templatesPage": {
     "eyebrow": "Modèles RH",

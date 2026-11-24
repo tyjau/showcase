@@ -5,6 +5,7 @@ import { i18n, type Locale } from "@/lib/i18n";
 import { buildAlternates } from "@/lib/seo";
 import { ParallaxTriangles } from "@/components/parallax-triangles";
 import { VideoLibrary } from "@/components/video-library";
+import { lireVideos } from "@/lib/videos";
 
 export function generateStaticParams() {
   return i18n.locales.map((lang) => ({ lang }));
@@ -23,6 +24,7 @@ export default async function WebinarsPage(props: { params: Promise<{ lang: stri
   const lang = params.lang;
   const t = await getDictionary(lang);
   const p = t.webinarsPage;
+  const videos = await lireVideos(lang === "fr" ? "fr" : "en");
 
   return (
     <main>
@@ -38,7 +40,7 @@ export default async function WebinarsPage(props: { params: Promise<{ lang: stri
         </div>
       </section>
 
-      <VideoLibrary lang={lang} dict={p} />
+      <VideoLibrary lang={lang} dict={p} videos={videos} />
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="relative overflow-hidden rounded-3xl bg-hero-bg px-7 py-11 text-center text-hero-fg">

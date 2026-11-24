@@ -221,23 +221,13 @@
     "eyebrow": "Webinars & demos",
     "title": "The SkyRH video library",
     "lead": "Live sessions, product demos and replays — learn each module at your own pace.",
-    "categories": ["All", "Product demos", "Payroll & compliance", "HR & talent", "Onboarding"],
-    "liveBadge": "Live",
-    "replayBadge": "Replay",
     "watch": "Watch",
-    "register": "Register",
-    "minutes": "min",
     "ctaTitle": "Interested in an upcoming live session?",
     "ctaLead": "Register to get the link — or request a private demo for your team.",
     "ctaButton": "Request a demo",
-    "videos": [
-      { "title": "Close payroll in 4 minutes with SkyEngine", "category": "Payroll & compliance", "duration": 28, "date": "Jun 12, 2026", "presenter": "Awa Diallo · Product", "live": true },
-      { "title": "Full product tour: from hire to payroll", "category": "Product demos", "duration": 42, "date": "Jun 4, 2026", "presenter": "Marc Rossi · Solutions", "live": false },
-      { "title": "CEMAC & OHADA compliance: what changes in 2026", "category": "Payroll & compliance", "duration": 35, "date": "May 28, 2026", "presenter": "Fatou N'Diaye · Compliance", "live": false },
-      { "title": "Recruitment & CV pool: from need to signature", "category": "HR & talent", "duration": 24, "date": "May 21, 2026", "presenter": "Jean-Marc Obiang · Talent", "live": false },
-      { "title": "Set up your workspace in 15 minutes", "category": "Onboarding", "duration": 16, "date": "May 14, 2026", "presenter": "Sofia Almeida · Onboarding", "live": false },
-      { "title": "Employee self-service: cut 80% of HR tickets", "category": "HR & talent", "duration": 19, "date": "May 7, 2026", "presenter": "Daniel Brandt · Customer", "live": false }
-    ]
+    "empty": "SkyRH video walkthroughs are coming soon. In the meantime, request a live demo.",
+    "close": "Close",
+    "subtitles": "Subtitles"
   },
   "templatesPage": {
     "eyebrow": "HR templates",
