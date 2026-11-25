@@ -17,7 +17,8 @@ name: Deploy (showcase)
 #
 # ⚠️ Prérequis — créer les Environments "production" et "staging" et y poser, par environnement :
 #  Variables (non secrètes) :
-#    FRONT_REMOTE_DIR     (requis)  dossier web cible du miroir FTPS, ex. /showcase/  (chroot FTP)
+#    FRONT_FTP_RACINE   (repli FTPS) racine où le COMPTE FTP est enfermé, relative au HOME (K-1468 : UN chemin par
+#                       cible ; le chemin FTPS est dérivé de FRONT_SSH_REMOTE_DIR depuis elle — FRONT_REMOTE_DIR a disparu)
 #    FRONT_SSH_REMOTE_DIR (requis pour rsync) chemin SSH RÉEL du dossier, ex. public_html/showcase/
 #    FRONT_FTP_DELETE     (optionnel) 'true' pour activer --delete (miroir strict). Défaut: additif (sûr).
 #    FRONT_SMOKE_URL      (optionnel) URL publique du site pour le smoke post-deploy
@@ -182,5 +183,5 @@ jobs:
           ftp_host: ${{ secrets.FRONT_FTP_HOST }}
           ftp_user: ${{ secrets.FRONT_FTP_USER }}
           ftp_pass: ${{ secrets.FRONT_FTP_PASS }}
-          remote_dir: ${{ vars.FRONT_REMOTE_DIR }}
+          ftp_racine: ${{ vars.FRONT_FTP_RACINE }}
           ftp_delete: ${{ vars.FRONT_FTP_DELETE }}

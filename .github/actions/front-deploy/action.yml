@@ -20,7 +20,7 @@ inputs:
   ftp_host:          { required: false, description: "secrets.FRONT_FTP_HOST (fallback FTPS)" }
   ftp_user:          { required: false, description: "secrets.FRONT_FTP_USER" }
   ftp_pass:          { required: false, description: "secrets.FRONT_FTP_PASS" }
-  remote_dir:        { required: false, description: "vars.FRONT_REMOTE_DIR (cible FTPS, relatif au chroot)" }
+  ftp_racine:        { required: false, description: "vars.FRONT_FTP_RACINE (racine où le COMPTE FTP est enfermé, relative au HOME ; K-1468 : le chemin FTPS en est dérivé)" }
   ftp_delete:        { required: false, description: "vars.FRONT_FTP_DELETE ('true' = miroir strict)" }
   check_guardian_sibling: { required: false, default: "true", description: "pré-vol : exiger guardian/ voisin du dossier SPA (false pour un docroot standalone, ex. showcase)" }
   ftp_gate:          { required: false, default: "true", description: "autorise le fallback FTPS ('true' = toujours sur échec rsync ; passer vars.FRONT_FTP_ENABLED pour gater, ex. showcase anti-fail2ban)" }
@@ -103,13 +103,16 @@ runs:
       env:
         FTP_HOST: ${{ inputs.ftp_host }}
         FTP_USER: ${{ inputs.ftp_user }}
-        REMOTE_DIR: ${{ inputs.remote_dir }}
+        # UN chemin par cible (K-1468) : le chemin FTPS est DÉRIVÉ de SSH_REMOTE_DIR (forgé, $GITHUB_ENV) et de la
+        # racine du compte FTP, par chemin-ftps.sh (vendu avec cette action ; source : skyrh-back deploy/chemin-ftps.sh).
+        FTP_RACINE: ${{ inputs.ftp_racine }}
         FTP_DELETE: ${{ inputs.ftp_delete }}
         # FTP_PASS : forgé depuis le snapshot (fallback secret permanent) via $GITHUB_ENV — pas re-posé ici.
       run: |
-        if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ] || [ -z "$REMOTE_DIR" ]; then
-          echo "::error::FRONT_FTP_HOST/USER/PASS ou variable FRONT_REMOTE_DIR manquants"; exit 1
+        if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASS" ]; then
+          echo "::error::FRONT_FTP_HOST/USER/PASS manquants"; exit 1
         fi
+        REMOTE_DIR=$(bash "${{ github.action_path }}/chemin-ftps.sh" "${SSH_REMOTE_DIR:-}" "$FTP_RACINE") || exit 1
         sudo apt-get update -qq && sudo apt-get install -y lftp >/dev/null
         DELETE_FLAG=""
         if [ "$FTP_DELETE" = "true" ]; then DELETE_FLAG="--delete"; echo "⚠️ miroir STRICT (--delete) actif"; else echo "ℹ️ miroir additif (sans --delete)"; fi
