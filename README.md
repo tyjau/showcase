@@ -54,6 +54,7 @@ CATALOG_API_KEY=…                           # clé publiable scopée (catalogu
 
 ```bash
 npm run build      # export statique → out/
+# le build REFUSE de partir sans catalogue réel ; sans back : SHOWCASE_ENV=development
 npm start          # serve out -l 3100
 ```
 

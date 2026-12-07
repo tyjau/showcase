@@ -46,8 +46,8 @@ const CATALOG_API_KEY = process.env.CATALOG_API_KEY ?? "";
 // (ne garde que les modules AYANT du contenu front via moduleContent()). Le code du module placeholder
 // DOIT donc être un VRAI code documenté dans lib/module-content.ts (MGMT00) — sinon le filtre de la
 // route guides le jette et son generateStaticParams retombe à 0 param → l'export casse. Placeholder
-// COHÉRENT (1 package, 1 module réel) — remplacé par le vrai catalogue quand CATALOG_API_KEY est
-// alignée via Ignition.
+// COHÉRENT (1 package, 1 module réel).
+// ⛔ Ce repli est un TARIF FACTICE (« Starter », 0 €) : il ne sert qu'au travail local (K-1854).
 const FALLBACK_CATALOG: Catalog = {
   packages: [
     {
@@ -80,11 +80,13 @@ const FALLBACK_CATALOG: Catalog = {
   ],
 };
 
+// `next build` pose NODE_ENV=production : ce qu'il fabrique se publie. ÉCHEC FERMÉ : le repli n'est permis
+// qu'en dehors d'un build, ou sur un SHOWCASE_ENV=development écrit à la main.
+function placeholderAllowed(): boolean {
+  return process.env.NODE_ENV !== "production" || process.env.SHOWCASE_ENV === "development";
+}
+
 export async function fetchCatalog(): Promise<Catalog> {
-  // Résilience build : si le catalogue est injoignable ou la clé non encore alignée (401), NE PAS casser
-  // le build — retomber sur un catalogue PLACEHOLDER MINIMAL (le site déploie ; le vrai catalogue arrive
-  // quand la clé CATALOG_API_KEY est alignée back↔snapshot via Ignition). Miroir du fallback de
-  // fetchCountries. Cohérent pour staging/placeholder ; en prod, aligner la clé pour le vrai catalogue.
   try {
     // Tolerate the self-signed certificate only for the local dev backend
     // (saas.test) — a real guardian endpoint has a valid certificate, so a
@@ -104,10 +106,15 @@ export async function fetchCatalog(): Promise<Catalog> {
     if (!json.data) throw new Error("Catalog response missing data");
     return json.data;
   } catch (e) {
-    console.warn(
-      `[catalog] fetch échoué (${e instanceof Error ? e.message : String(e)}) → catalogue placeholder minimal (fallback build). ` +
-        "Aligner CATALOG_API_KEY (back↔snapshot) via Ignition pour un catalogue réel.",
-    );
+    const cause = e instanceof Error ? e.message : String(e);
+    const remede = "Aligner CATALOG_API_KEY (back↔snapshot) via Ignition pour un catalogue réel.";
+    if (!placeholderAllowed()) {
+      throw new Error(
+        `[catalog] publication refusée : catalogue indisponible (${cause}), le site afficherait un tarif factice. ${remede} ` +
+          "Build de travail sans back : SHOWCASE_ENV=development.",
+      );
+    }
+    console.warn(`[catalog] fetch échoué (${cause}) → catalogue placeholder minimal (travail local). ${remede}`);
     return FALLBACK_CATALOG;
   }
 }
