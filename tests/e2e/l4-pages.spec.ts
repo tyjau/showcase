@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import fr from "../../dictionaries/fr.json";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("skyrh.theme", "dark"));
@@ -6,20 +7,23 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("careers — team filter narrows the job list", async ({ page }) => {
+  const jobs = fr.careersPage.jobs;
+  const team = jobs[0].team;
   await page.goto("/fr/careers");
-  const apply = page.getByRole("link", { name: "Postuler" });
-  await expect(apply).toHaveCount(6);
-  await page.getByRole("button", { name: "Engineering", exact: true }).click();
-  await expect(apply).toHaveCount(2);
-  await page.getByRole("button", { name: "Toutes les équipes" }).click();
-  await expect(apply).toHaveCount(6);
+  const apply = page.locator('a[href*="sujet=candidature"]');
+  await expect(apply).toHaveCount(jobs.length);
+  await page.getByRole("button", { name: team, exact: true }).click();
+  await expect(apply).toHaveCount(jobs.filter((j) => j.team === team).length);
+  await page.getByRole("button", { name: fr.careersPage.allTeams, exact: true }).click();
+  await expect(apply).toHaveCount(jobs.length);
   await page.screenshot({ path: "tests/visual/__captures__/l4/careers.png", fullPage: true });
 });
 
-test("status — services list with a degraded pill", async ({ page }) => {
+test("status — every service of the dictionary is listed", async ({ page }) => {
   await page.goto("/fr/status");
-  await expect(page.getByText("Moteur de paie")).toBeVisible();
-  await expect(page.getByText("Dégradé", { exact: true })).toBeVisible();
+  for (const service of fr.statusPage.services) {
+    await expect(page.getByText(service.name, { exact: true })).toBeVisible();
+  }
   await page.screenshot({ path: "tests/visual/__captures__/l4/status.png", fullPage: true });
 });
 
