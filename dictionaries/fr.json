@@ -804,6 +804,7 @@
     "errCodeTaken": "Ce code est déjà pris — veuillez en choisir un autre.",
     "errLogo": "Le logo doit être une URL http(s) valide.",
     "errColor": "Les couleurs doivent être des valeurs hexadécimales valides (ex. #2563eb).",
+    "errCaptcha": "Merci de valider le captcha.",
     "errGeneric": "Envoi de la demande impossible. Veuillez réessayer.",
     "doneTitle": "Vérifiez votre e-mail",
     "doneBody": "Nous vous avons envoyé un lien magique pour définir votre mot de passe et activer votre compte partenaire. Votre demande est en cours d'examen — nous confirmerons vos conditions de récompense sous peu.",

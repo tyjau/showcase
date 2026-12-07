@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 
 export default defineConfig({
+  // JSX automatique, comme Next : un test peut monter un composant sans importer React.
+  esbuild: { jsx: "automatic" },
   test: {
     // Default to node; lib/api + lib/partner tests opt into jsdom via a
     // `// @vitest-environment jsdom` docblock (they touch localStorage/window).

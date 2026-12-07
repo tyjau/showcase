@@ -653,6 +653,7 @@ export async function apiRequestPartner(fields: {
   logo_url?: string;
   primary_color?: string;
   secondary_color?: string;
+  turnstile_token?: string;
 }): Promise<{ ok: boolean; message?: string; error?: string }> {
   const res = await apiPost("request_partner", fields);
   if (!res.ok) return { ok: false, error: res.error };

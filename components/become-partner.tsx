@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Mail } from "lucide-react";
 import { apiRequestPartner, getToken } from "@/lib/api";
+import { TurnstileWidget } from "@/components/turnstile-widget";
 import { trackEvent } from "@/lib/analytics";
 import { isHexColor, isHttpUrl } from "@/lib/cobrand";
 
@@ -30,6 +31,9 @@ export function BecomePartner({ lang, dict }: { lang: string; dict: Dict }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [captcha, setCaptcha] = useState("");
+  // Un jeton Turnstile ne sert qu'une fois : changer la clé remonte le widget et en redemande un.
+  const [essai, setEssai] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
 
   // Already signed in → become a partner is a capability of the account now: send them to
@@ -73,6 +77,7 @@ export function BecomePartner({ lang, dict }: { lang: string; dict: Dict }) {
       ...(logoUrl.trim() ? { logo_url: logoUrl.trim() } : {}),
       primary_color: primary,
       secondary_color: secondary,
+      turnstile_token: captcha,
     });
     setSubmitting(false);
     if (res.ok) {
@@ -80,8 +85,12 @@ export function BecomePartner({ lang, dict }: { lang: string; dict: Dict }) {
       setDone(true);
       return;
     }
-    // 409 = desired code already taken; surface a specific hint, else the generic error.
-    setError(/409|taken|exist/i.test(res.error ?? "") ? dict.errCodeTaken : dict.errGeneric);
+    setCaptcha("");
+    setEssai((n) => n + 1);
+    const refus = res.error ?? "";
+    // 403 captcha, 409 = code déjà pris ; sinon l'erreur générique.
+    if (/captcha|turnstile/i.test(refus)) return setError(dict.errCaptcha);
+    setError(/409|taken|exist/i.test(refus) ? dict.errCodeTaken : dict.errGeneric);
   }
 
   // Signed-in → redirected to the account's Parrainage tab; render nothing meanwhile.
@@ -223,6 +232,8 @@ export function BecomePartner({ lang, dict }: { lang: string; dict: Dict }) {
           {error}
         </p>
       )}
+
+      <TurnstileWidget key={essai} onToken={setCaptcha} />
 
       <div className="mt-6 flex items-center gap-4">
         <button

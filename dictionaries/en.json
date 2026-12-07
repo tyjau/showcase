@@ -804,6 +804,7 @@
     "errCodeTaken": "That code is already taken — please choose another.",
     "errLogo": "The logo must be a valid http(s) URL.",
     "errColor": "Colours must be valid hex values (e.g. #2563eb).",
+    "errCaptcha": "Please complete the captcha.",
     "errGeneric": "Could not send your request. Please try again.",
     "doneTitle": "Check your email",
     "doneBody": "We've sent a magic link to set your password and activate your partner account. Your request is pending review — we'll confirm your reward terms shortly.",
