@@ -63,8 +63,12 @@ jobs:
 
   # Build du static export Next.js. `output: "export"` n'est actif qu'en NODE_ENV=production
   # (cf. next.config.mjs) → on force NODE_ENV=production pour générer out/.
+  # K-247 : rien ne se déploie sans la CI verte sur le commit du tag. On APPELLE la CI, on ne la recopie pas.
+  tests:
+    uses: ./.github/workflows/ci.yml
+
   build:
-    needs: setup
+    needs: [setup, tests]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: ${{ needs.setup.outputs.env_name }}
