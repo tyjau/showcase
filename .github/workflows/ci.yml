@@ -30,7 +30,7 @@ jobs:
       - name: 🔑 Contrat config-keys à jour
         run: node scripts/gen-config-keys.mjs --check
       - name: 📦 Install
-        run: npm ci || npm install
+        run: npm ci
 
       - name: 🔎 Lint (next lint)
         run: npm run lint

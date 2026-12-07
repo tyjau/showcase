@@ -79,7 +79,7 @@ jobs:
           cache: "npm"
 
       - name: 📦 Install
-        run: npm ci || npm install
+        run: npm ci
 
       # ── Forge : RELEASE_SNAPSHOT_<ENV> (secret repo posé par Guardian) → env de build :
       #    NEXT_PUBLIC_API_BASE (inliné, funnel self-signup) + GUARDIAN_URL/CATALOG_API_KEY
@@ -175,6 +175,7 @@ jobs:
           snapshot_staging: ${{ secrets.RELEASE_SNAPSHOT_STAGING }}
           snapshot_prod: ${{ secrets.RELEASE_SNAPSHOT_PROD }}
           ssh_key: ${{ secrets.FRONT_SSH_KEY }}
+          ssh_known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
           fb_ssh_host: ${{ secrets.FRONT_SSH_HOST }}
           fb_ssh_port: ${{ secrets.FRONT_SSH_PORT }}
           fb_ssh_user: ${{ secrets.FRONT_SSH_USER }}

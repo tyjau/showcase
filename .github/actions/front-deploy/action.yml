@@ -12,6 +12,7 @@ inputs:
   snapshot_staging:  { required: false, description: "secrets.RELEASE_SNAPSHOT_STAGING" }
   snapshot_prod:     { required: false, description: "secrets.RELEASE_SNAPSHOT_PROD" }
   ssh_key:           { required: false, description: "secrets.FRONT_SSH_KEY (deploy key — SEUL secret permanent)" }
+  ssh_known_hosts:   { required: false, description: "secrets.SSH_KNOWN_HOSTS (empreinte(s) de l'hôte ; sans elle, aucune connexion SSH)" }
   fb_ssh_host:       { required: false, description: "secrets.FRONT_SSH_HOST (fallback si pas dans le snapshot)" }
   fb_ssh_port:       { required: false, description: "secrets.FRONT_SSH_PORT" }
   fb_ssh_user:       { required: false, description: "secrets.FRONT_SSH_USER" }
@@ -57,19 +58,23 @@ runs:
       shell: bash
       env:
         FTP_DELETE: ${{ inputs.ftp_delete }}
+        SSH_KNOWN_HOSTS: ${{ inputs.ssh_known_hosts }} # même nom que deploy-saas.yml
         # SSH_KEY / SSH_HOST / SSH_PORT / SSH_USER / SSH_REMOTE_DIR : forgés depuis le snapshot
         # (fallback secret permanent) via $GITHUB_ENV ci-dessus — NE PAS re-poser ici (écraserait le snapshot).
       run: |
         if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_REMOTE_DIR" ]; then
           echo "ℹ️ Secrets SSH front absents (FRONT_SSH_KEY/HOST/USER + var FRONT_SSH_REMOTE_DIR) — saut du rsync → fallback FTPS"; exit 1
         fi
+        # Sans empreinte connue d'avance, on ne sait pas à qui l'on remet la clé et les fichiers : refus.
+        if [ -z "${SSH_KNOWN_HOSTS:-}" ]; then echo "::warning::SSH_KNOWN_HOSTS absent : aucune connexion SSH sans l'empreinte du serveur → fallback FTPS"; exit 1; fi
+        printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > /tmp/known_hosts
         DELETE_FLAG=""
         if [ "$FTP_DELETE" = "true" ]; then DELETE_FLAG="--delete"; echo "⚠️ miroir STRICT (--delete) actif"; else echo "ℹ️ miroir additif (sans --delete)"; fi
         # tr -d '\r' : une clé posée depuis Windows peut contenir des CRLF que le ssh Linux du runner
         # rejette (« connection closed / code 255 ») alors que Windows les tolère.
         printf '%s\n' "$SSH_KEY" | tr -d '\r' > /tmp/deploy_key && chmod 600 /tmp/deploy_key
         ssh-keygen -l -f /tmp/deploy_key 2>&1 | sed 's/^/clé chargée: /' || echo "⚠️ clé /tmp/deploy_key illisible"
-        SSH="ssh -i /tmp/deploy_key -p ${SSH_PORT:-22} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=20"
+        SSH="ssh -i /tmp/deploy_key -p ${SSH_PORT:-22} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/known_hosts -o ConnectTimeout=20"
         if ! $SSH "${SSH_USER}@${SSH_HOST}" 'echo connected' >/dev/null 2>&1; then
           echo "❌ Connexion SSH KO (FRONT_SSH_HOST/PORT/USER/KEY erronés ou injoignables). Détail :"
           $SSH -v "${SSH_USER}@${SSH_HOST}" 'echo connected' 2>&1 | tail -25 || true
@@ -121,7 +126,7 @@ runs:
         lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" <<EOF
         set ftp:ssl-allow yes
         set ftp:ssl-force true
-        set ssl:verify-certificate no
+        set ssl:verify-certificate yes
         set mirror:use-pget-n 5
         mirror -R --only-newer --parallel=2 ${DELETE_FLAG} \
           -x '(^|/)guardian(/|\$)' \
