@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { filterJobs, teamsOf, type Job } from "@/lib/jobs";
 
-type Dict = { openings: string; rolesNote: string; allTeams: string; apply: string; noJobs: string };
+type Dict = { openings: string; allTeams: string; apply: string; noJobs: string };
 
 // Role icon cycled by index — a small visual anchor per row (the mockup gives each role a glyph).
 const ROLE_ICONS: LucideIcon[] = [Code2, Database, PenTool, Headphones, DollarSign, ShieldCheck, BarChart3];
@@ -49,25 +49,22 @@ export function CareersList({
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-4 pt-12">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-[26px] font-extrabold tracking-tight text-heading">{dict.openings}</h2>
-        <span className="text-sm text-muted">
-          {jobs.length} {dict.rolesNote}
-        </span>
-      </div>
+      <h2 className="text-[26px] font-extrabold tracking-tight text-heading">{dict.openings}</h2>
 
-      <div className="my-5 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setTeam(null)} className={chip(team === null)}>
-          {dict.allTeams}
-        </button>
-        {teams.map((tm) => (
-          <button key={tm} type="button" onClick={() => setTeam(tm)} className={chip(team === tm)}>
-            {tm}
+      {jobs.length > 0 && (
+        <div className="my-5 flex flex-wrap gap-2">
+          <button type="button" onClick={() => setTeam(null)} className={chip(team === null)}>
+            {dict.allTeams}
           </button>
-        ))}
-      </div>
+          {teams.map((tm) => (
+            <button key={tm} type="button" onClick={() => setTeam(tm)} className={chip(team === tm)}>
+              {tm}
+            </button>
+          ))}
+        </div>
+      )}
 
-      <div className="flex flex-col gap-3">
+      <div className="mt-5 flex flex-col gap-3">
         {shown.length === 0 ? (
           <p className="text-muted">{dict.noJobs}</p>
         ) : (

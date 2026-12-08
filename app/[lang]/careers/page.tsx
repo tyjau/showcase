@@ -65,7 +65,7 @@ export default async function CareersPage(props: { params: Promise<{ lang: strin
       <CareersList
         lang={lang}
         jobs={p.jobs}
-        dict={{ openings: p.openings, rolesNote: p.rolesNote, allTeams: p.allTeams, apply: p.apply, noJobs: p.noJobs }}
+        dict={{ openings: p.openings, allTeams: p.allTeams, apply: p.apply, noJobs: p.noJobs }}
       />
 
       {/* PERKS — dark navy rounded card */}

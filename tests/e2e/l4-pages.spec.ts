@@ -6,16 +6,13 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
 });
 
-test("careers — team filter narrows the job list", async ({ page }) => {
-  const jobs = fr.careersPage.jobs;
-  const team = jobs[0].team;
+test("careers — no opening published, spontaneous application stays", async ({ page }) => {
+  const c = fr.careersPage;
+  expect(c.jobs).toHaveLength(0);
   await page.goto("/fr/careers");
-  const apply = page.locator('a[href*="sujet=candidature"]');
-  await expect(apply).toHaveCount(jobs.length);
-  await page.getByRole("button", { name: team, exact: true }).click();
-  await expect(apply).toHaveCount(jobs.filter((j) => j.team === team).length);
-  await page.getByRole("button", { name: fr.careersPage.allTeams, exact: true }).click();
-  await expect(apply).toHaveCount(jobs.length);
+  await expect(page.getByText(c.noJobs)).toBeVisible();
+  await expect(page.getByRole("link", { name: c.apply })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: c.perksCta })).toHaveAttribute("href", /contact/??sujet=candidature/);
   await page.screenshot({ path: "tests/visual/__captures__/l4/careers.png", fullPage: true });
 });
 

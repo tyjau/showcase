@@ -37,3 +37,16 @@ describe("pages Entreprise et Carrières", () => {
     }
   });
 });
+
+describe("offres d'emploi", () => {
+  it("n'en publient aucune tant qu'aucun poste n'est réel", () => {
+    for (const f of ["dictionaries/fr.json", "dictionaries/en.json"]) {
+      const p = JSON.parse(readFileSync(f, "utf8")).careersPage;
+      expect(p.jobs).toEqual([]);
+      expect(p.rolesNote).toBeUndefined();
+      expect(p.noJobs).toMatch(/Aucune offre ouverte|No open positions/);
+    }
+    // La candidature spontanée reste le chemin pour postuler.
+    expect(readFileSync("app/[lang]/careers/page.tsx", "utf8")).toContain("/contact?sujet=candidature`");
+  });
+});

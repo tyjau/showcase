@@ -355,7 +355,6 @@
     "title": "Construisons l'avenir du travail, ensemble",
     "lead": "Rejoignez une équipe qui simplifie la paie et le RH des entreprises, en France et en Afrique.",
     "openings": "Postes ouverts",
-    "rolesNote": "postes · mis à jour cette semaine",
     "allTeams": "Tous",
     "apply": "Postuler",
     "valuesTitle": "Ce qui nous fait avancer",
@@ -369,16 +368,8 @@
     "perksTitle": "Pas de poste qui vous correspond ?",
     "perksBody": "Envoyez-nous une candidature spontanée — nous gardons toujours un œil ouvert pour les bons profils.",
     "perksCta": "Candidature spontanée",
-    "noJobs": "Aucun poste ouvert dans cette équipe pour le moment.",
-    "jobs": [
-      { "title": "Ingénieur·e Frontend Senior", "team": "Ingénierie", "location": "Paris / Remote", "type": "CDI" },
-      { "title": "Ingénieur·e Backend (Paie)", "team": "Ingénierie", "location": "Remote", "type": "CDI" },
-      { "title": "Product Designer", "team": "Produit", "location": "Paris", "type": "CDI" },
-      { "title": "Customer Success Manager", "team": "Client", "location": "Dakar", "type": "CDI" },
-      { "title": "Account Executive", "team": "Commercial", "location": "Abidjan", "type": "CDI" },
-      { "title": "Expert·e conformité paie (Afrique)", "team": "Produit", "location": "Remote", "type": "CDI" },
-      { "title": "Alternance — Data Analyst", "team": "Ingénierie", "location": "Paris", "type": "Alternance" }
-    ]
+    "noJobs": "Aucune offre ouverte.",
+    "jobs": []
   },
   "enterprisePage": {
     "eyebrow": "Entreprise",
