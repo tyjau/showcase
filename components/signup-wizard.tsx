@@ -45,12 +45,9 @@ type Dict = {
   country: string;
   countryPh: string;
   countryDefault: string;
-  countryHelp: string;
-  countryUnderReview: string;
   countriesEmptyTitle: string;
   countriesEmptyBody: string;
   countriesEmptyCta: string;
-  countriesDegradedNote: string;
   accountTitle: string;
   accountLead: string;
   firstName: string;
@@ -550,14 +547,11 @@ export function SignupWizard({
                 >
                   <option value="">{dict.countryDefault}</option>
                   {countries.countries.map((c) => (
-                    <option key={c.name} value={c.name} className="text-ink">
-                      {c.reviewed ? c.name : `${c.name} — ${dict.countryUnderReview}`}
+                    <option key={c} value={c} className="text-ink">
+                      {c}
                     </option>
                   ))}
                 </select>
-                <p className="mt-1.5 text-xs text-muted">
-                  {countries.status === "degraded" ? dict.countriesDegradedNote : dict.countryHelp}
-                </p>
               </Field>
             )}
           </div>

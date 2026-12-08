@@ -12,36 +12,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("fetchCountries — état « relu » par pays", () => {
-  it("états mêlés : lit le champ additif par pays", async () => {
-    stubFetch(okJson({ data: { countries: [
-      { name: "France", lawRulesReadTwice: true },
-      { name: "Togo", lawRulesReadTwice: false },
-      { name: "Mali" },
-    ] } }));
+describe("fetchCountries", () => {
+  it("liste simple : l'état de relecture envoyé par le back n'est ni lu ni rendu (décision du PO du 01/12)", async () => {
+    stubFetch(okJson({ data: { countries: [{ name: "France", lawRulesReadTwice: true }, { name: "Togo", lawRulesReadTwice: false }] } }));
     const r = await fetchCountries();
     expect(r.status).toBe("ok");
-    expect(r.countries).toEqual([
-      { name: "France", reviewed: true },
-      { name: "Togo", reviewed: false },
-      { name: "Mali", reviewed: false },
-    ]);
-  });
-
-  it("champ absent (ancien back) : tous « non relus », liste conservée", async () => {
-    stubFetch(okJson({ data: { countries: [{ name: "France" }, { name: "Togo" }] } }));
-    const r = await fetchCountries();
-    expect(r.status).toBe("ok");
-    expect(r.countries.map((c) => c.reviewed)).toEqual([false, false]);
-    expect(r.countries.map((c) => c.name)).toEqual(["France", "Togo"]);
-  });
-
-  it("champ non booléen (« true », 1) : lecture défensive = non relu", async () => {
-    stubFetch(okJson({ data: { countries: [
-      { name: "A", lawRulesReadTwice: "true" }, { name: "B", lawRulesReadTwice: 1 }, { name: "C", lawRulesReadTwice: true },
-    ] } }));
-    const r = await fetchCountries();
-    expect(r.countries.map((c) => c.reviewed)).toEqual([false, false, true]);
+    expect(r.countries).toEqual(["France", "Togo"]);
   });
 
   it("liste VIDE (200) : jamais la liste statique", async () => {
@@ -51,13 +27,12 @@ describe("fetchCountries — état « relu » par pays", () => {
     expect(r.countries).toEqual([]);
   });
 
-  it("back en erreur (500) : liste statique, TOUS non relus, erreur journalisée", async () => {
+  it("back en erreur (500) : liste statique, erreur journalisée", async () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
     stubFetch(async () => ({ ok: false, status: 500, json: async () => ({}) }));
     const r = await fetchCountries();
     expect(r.status).toBe("degraded");
-    expect(r.countries.map((c) => c.name)).toEqual(FALLBACK_COUNTRY_NAMES);
-    expect(r.countries.every((c) => c.reviewed === false)).toBe(true);
+    expect(r.countries).toEqual(FALLBACK_COUNTRY_NAMES);
     expect(err).toHaveBeenCalled();
   });
 
@@ -66,7 +41,6 @@ describe("fetchCountries — état « relu » par pays", () => {
     stubFetch(async () => { throw new Error("ECONNREFUSED"); });
     const r = await fetchCountries();
     expect(r.status).toBe("degraded");
-    expect(r.countries.every((c) => !c.reviewed)).toBe(true);
     expect(err).toHaveBeenCalled();
   });
 
@@ -81,7 +55,7 @@ describe("fetchCountries — état « relu » par pays", () => {
 describe("interpretCountriesPayload", () => {
   it("ignore les noms vides et les éléments non objets", () => {
     expect(interpretCountriesPayload({ data: { countries: [null, { name: " " }, { name: " Togo " }] } }))
-      .toEqual([{ name: "Togo", reviewed: false }]);
+      .toEqual(["Togo"]);
   });
   it("renvoie null quand la forme est illisible", () => {
     expect(interpretCountriesPayload(null)).toBeNull();

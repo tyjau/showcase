@@ -113,12 +113,11 @@ export async function fetchCatalog(): Promise<Catalog> {
 }
 
 /**
- * Server-side fetch of the countries offered at signup (auth.php?c=countries). Returns, per country, its
- * name and whether its payroll rules are reviewed twice (additive back field, see lib/countries.ts).
- *  - 200 + non-empty list: the back's list, each country carrying its review state (status "ok");
+ * Server-side fetch of the countries offered at signup (auth.php?c=countries).
+ *  - 200 + non-empty list: the back's list (status "ok");
  *  - 200 + EMPTY list: an empty result (status "empty") — the static list is NOT substituted;
- *  - network failure, non-2xx or unreadable body: the error is logged and a static fallback list is
- *    returned (status "degraded") where EVERY country is "not reviewed" — never presented as covered.
+ *  - network failure, non-2xx or unreadable body: the error is logged and a static fallback list is returned
+ *    (status "degraded").
  */
 export async function fetchCountries(): Promise<CountriesResult> {
   try {
@@ -132,12 +131,12 @@ export async function fetchCountries(): Promise<CountriesResult> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const result = resultFromPayload(await res.json());
     if (result.status === "degraded") {
-      console.error("[countries] réponse illisible (data.countries absent) → liste de secours, aucun pays relu");
+      console.error("[countries] réponse illisible (data.countries absent) → liste de secours");
     }
     return result;
   } catch (e) {
     console.error(
-      `[countries] back injoignable ou en erreur (${e instanceof Error ? e.message : String(e)}) → liste de secours, aucun pays relu`,
+      `[countries] back injoignable ou en erreur (${e instanceof Error ? e.message : String(e)}) → liste de secours`,
     );
     return degradedResult();
   }

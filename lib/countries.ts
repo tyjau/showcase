@@ -4,22 +4,14 @@
  */
 
 /**
- * Nom du champ additif, par pays, qui dit « règles de paie relues deux fois ».
- * UNE seule constante : si le back le nomme autrement, on ne change que cette ligne.
- * Nom fixé par la spec F-0063 (booléen, sur chaque élément de data.countries[]) ; lecture défensive : seul `true` compte.
- */
-export const REVIEWED_FIELD = "lawRulesReadTwice";
-
-export type CountryOption = { name: string; reviewed: boolean };
-
-/**
- * - ok : le back a répondu, la liste est la sienne (chaque pays porte son état de relecture) ;
+ * - ok : le back a répondu, la liste est la sienne ;
  * - empty : le back a répondu 200 avec une liste vide — aucun pays n'est proposé, rien n'est inventé ;
- * - degraded : le back est injoignable, en erreur ou illisible — liste statique de secours, aucun pays
- *   n'y est présenté comme relu.
+ * - degraded : le back est injoignable, en erreur ou illisible — liste statique de secours.
+ *
+ * L'état de relecture des référentiels est interne (décision du PO du 01/12) : le site n'en lit ni n'en montre rien.
  */
 export type CountriesStatus = "ok" | "empty" | "degraded";
-export type CountriesResult = { status: CountriesStatus; countries: CountryOption[] };
+export type CountriesResult = { status: CountriesStatus; countries: string[] };
 
 /** Liste statique de secours (noms français, triés). N'est JAMAIS « les pays couverts ». */
 export const FALLBACK_COUNTRY_NAMES: string[] = [
@@ -30,29 +22,27 @@ export const FALLBACK_COUNTRY_NAMES: string[] = [
 ];
 
 /**
- * Lit `data.countries[]`. Renvoie `null` si la forme est illisible (pas un tableau), `[]` pour une liste
- * vide. Un champ de relecture absent ou non booléen vaut « non relu ».
+ * Lit `data.countries[]`. Renvoie `null` si la forme est illisible (pas un tableau), `[]` pour une liste vide.
  */
-export function interpretCountriesPayload(json: unknown): CountryOption[] | null {
+export function interpretCountriesPayload(json: unknown): string[] | null {
   const data = (json as { data?: { countries?: unknown } } | null | undefined)?.data;
   const raw = data?.countries;
   if (!Array.isArray(raw)) return null;
-  const out: CountryOption[] = [];
+  const out: string[] = [];
   for (const item of raw) {
     if (!item || typeof item !== "object") continue;
     const rec = item as Record<string, unknown>;
     const name = typeof rec.name === "string" ? rec.name.trim() : "";
     if (!name) continue;
-    out.push({ name, reviewed: rec[REVIEWED_FIELD] === true });
+    out.push(name);
   }
   return out;
 }
 
-/** Liste de secours : tous les pays « non relus ». */
 export function degradedResult(): CountriesResult {
   return {
     status: "degraded",
-    countries: FALLBACK_COUNTRY_NAMES.map((name) => ({ name, reviewed: false })),
+    countries: [...FALLBACK_COUNTRY_NAMES],
   };
 }
 
