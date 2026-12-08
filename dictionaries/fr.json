@@ -159,12 +159,6 @@
     "lead": "SkyRH rend la RH et la paie modernes et conformes accessibles à toutes les entreprises — où qu'elles opèrent.",
     "heroDemo": "Réserver une démo",
     "heroJoin": "Nous rejoindre",
-    "stats": [
-      { "value": "1 200+", "label": "entreprises" },
-      { "value": "38", "label": "pays couverts" },
-      { "value": "300 000+", "label": "employés gérés" },
-      { "value": "99,9 %", "label": "de disponibilité" }
-    ],
     "missionTitle": "Notre mission",
     "missionHeadline": "Réunir tout le cycle RH sur une seule plateforme",
     "missionBody": "Trop d'équipes jonglent encore entre tableurs et règles propres à chaque pays. Nous réunissons tout le cycle RH sur une seule plateforme et y intégrons la conformité — pour que les RH se concentrent sur l'humain, pas sur la paperasse.",
@@ -359,12 +353,7 @@
   "careersPage": {
     "eyebrow": "Carrières",
     "title": "Construisons l'avenir du travail, ensemble",
-    "lead": "Rejoignez une équipe qui simplifie la paie et le RH pour des milliers d'entreprises, en France et en Afrique.",
-    "stats": [
-      { "v": "85+", "l": "collaborateurs" },
-      { "v": "3", "l": "pays" },
-      { "v": "4,7/5", "l": "note Glassdoor" }
-    ],
+    "lead": "Rejoignez une équipe qui simplifie la paie et le RH des entreprises, en France et en Afrique.",
     "openings": "Postes ouverts",
     "rolesNote": "postes · mis à jour cette semaine",
     "allTeams": "Tous",

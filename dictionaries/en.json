@@ -159,12 +159,6 @@
     "lead": "SkyRH makes modern, compliant HR & payroll accessible to every company — wherever they operate.",
     "heroDemo": "Book a demo",
     "heroJoin": "Join us",
-    "stats": [
-      { "value": "1,200+", "label": "companies" },
-      { "value": "38", "label": "countries covered" },
-      { "value": "300,000+", "label": "employees managed" },
-      { "value": "99.9%", "label": "uptime" }
-    ],
     "missionTitle": "Our mission",
     "missionHeadline": "Bring the whole people cycle onto one platform",
     "missionBody": "Too many teams still juggle spreadsheets and country-specific rules. We bring the whole people cycle onto one platform and build compliance in — so HR can focus on people, not paperwork.",
@@ -359,12 +353,7 @@
   "careersPage": {
     "eyebrow": "Careers",
     "title": "Let's build the future of work, together",
-    "lead": "Join a team simplifying payroll and HR for thousands of companies, across France and Africa.",
-    "stats": [
-      { "v": "85+", "l": "team members" },
-      { "v": "3", "l": "countries" },
-      { "v": "4.7/5", "l": "Glassdoor rating" }
-    ],
+    "lead": "Join a team simplifying payroll and HR for companies, across France and Africa.",
     "openings": "Open roles",
     "rolesNote": "roles · updated this week",
     "allTeams": "All",

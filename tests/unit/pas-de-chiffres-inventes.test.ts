@@ -23,3 +23,17 @@ describe("preuve sociale", () => {
     }
   });
 });
+
+describe("pages Entreprise et Carrières", () => {
+  it("n'annoncent aucune statistique tant qu'aucune n'est mesurée", () => {
+    for (const f of ["app/[lang]/company/page.tsx", "app/[lang]/careers/page.tsx"]) {
+      expect(readFileSync(f, "utf8")).not.toContain(".stats");
+    }
+    for (const f of ["dictionaries/fr.json", "dictionaries/en.json"]) {
+      const d = JSON.parse(readFileSync(f, "utf8"));
+      expect(d.companyPage.stats).toBeUndefined();
+      expect(d.careersPage.stats).toBeUndefined();
+      expect(d.careersPage.lead).not.toMatch(/milliers|thousands/i);
+    }
+  });
+});

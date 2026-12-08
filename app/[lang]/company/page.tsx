@@ -89,18 +89,6 @@ export default async function CompanyPage(
         </div>
       </section>
 
-      {/* STATS BAND (dark) */}
-      <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_300px_at_15%_120%,rgba(15,158,213,0.16),transparent_70%)]" />
-        <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-12 text-center sm:grid-cols-4">
-          {c.stats.map((s: { value: string; label: string }) => (
-            <div key={s.label}>
-              <div className="text-[34px] font-extrabold tracking-tight text-white">{s.value}</div>
-              <div className="mt-1 text-sm text-hero-fg-muted">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* VALUES */}
       <section className="mx-auto max-w-6xl px-5 py-16">

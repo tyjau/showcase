@@ -28,7 +28,7 @@ export default async function CareersPage(props: { params: Promise<{ lang: strin
   const p = t.careersPage;
   return (
     <main>
-      {/* HERO + stats */}
+      {/* HERO */}
       <section className="relative overflow-hidden bg-hero-bg text-hero-fg">
         <ParallaxTriangles />
         <div className="relative mx-auto max-w-6xl px-5 py-16 text-center">
@@ -37,14 +37,6 @@ export default async function CareersPage(props: { params: Promise<{ lang: strin
             {p.title}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-hero-fg-muted">{p.lead}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-7">
-            {p.stats.map((s: { v: string; l: string }) => (
-              <div key={s.l} className="text-center">
-                <div className="text-3xl font-extrabold text-white">{s.v}</div>
-                <div className="mt-0.5 text-sm text-hero-fg-muted">{s.l}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
