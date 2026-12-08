@@ -14,7 +14,6 @@ import {
 import { getDictionary } from "@/lib/dictionaries";
 import { i18n, type Locale } from "@/lib/i18n";
 import { Picture } from "@/components/picture";
-import { SocialProof } from "@/components/social-proof";
 import { ParallaxTriangles } from "@/components/parallax-triangles";
 import { ModulesCarousel } from "@/components/modules-carousel";
 import { HomePacks } from "@/components/home-packs";
@@ -310,8 +309,6 @@ export default async function Home(
       <ModulesCarousel lang={lang} dict={t.modulesShowcase} />
 
       <HomePacks lang={lang} dict={t.homePacks} plans={packs} />
-
-      <SocialProof dict={t.socialProof} />
 
       <CtaBand
         href={`/${lang}/signup`}

@@ -1041,25 +1041,6 @@
       { "code": "BUSINESS", "name": "Business", "fallback": "€7", "desc": "Recrutez, développez et pilotez vos équipes.", "items": ["Tout Starter", "Recrutement & CVthèque", "Performance & carrière"], "cta": "Démarrer l'essai", "popular": true }
     ]
   },
-  "socialProof": {
-    "stats": [
-      { "value": "1 200+", "label": "entreprises" },
-      { "value": "40 000+", "label": "bulletins / mois" },
-      { "value": "38", "label": "pays couverts" },
-      { "value": "99,9 %", "label": "de disponibilité" }
-    ],
-    "logosTitle": "Ils nous font confiance — 1 200+ entreprises dans 24 pays",
-    "logos": ["Atlantique Finance", "Sahel Télécom", "Groupe Mandela", "Kivu Logistics", "Banque Équatoriale", "Café des Volcans"],
-    "testimonialsTitle": "Ce qu'en disent nos clients",
-    "prev": "Précédent",
-    "next": "Suivant",
-    "testimonials": [
-      { "quote": "SkyRH a divisé par trois le temps de notre clôture de paie.", "author": "Awa Diallo", "role": "DRH, Atlantique Finance" },
-      { "quote": "Enfin une paie conforme CEMAC sans jongler avec des tableurs.", "author": "Jean-Marc Obiang", "role": "Directeur administratif, Sahel Télécom" },
-      { "quote": "Le self-service employé a supprimé 80 % des demandes RH par e-mail.", "author": "Fatou N'Diaye", "role": "Responsable RH, Groupe Mandela" },
-      { "quote": "Déployé sur 4 pays en deux semaines — l'équipe SkyRH nous a accompagnés de bout en bout.", "author": "Marc Rossi", "role": "COO, Kivu Logistics" }
-    ]
-  },
   "cookieConsent": {
     "text": "Nous utilisons des cookies pour mesurer l'audience et améliorer votre expérience.",
     "accept": "Accepter",

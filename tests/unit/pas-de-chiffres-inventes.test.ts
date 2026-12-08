@@ -14,3 +14,12 @@ describe("état des services", () => {
     }
   });
 });
+
+describe("preuve sociale", () => {
+  it("ne revient que signée : ni bloc, ni clients, ni témoignages inventés", () => {
+    expect(readFileSync("app/[lang]/page.tsx", "utf8")).not.toContain("SocialProof");
+    for (const f of ["dictionaries/fr.json", "dictionaries/en.json"]) {
+      expect(JSON.parse(readFileSync(f, "utf8")).socialProof).toBeUndefined();
+    }
+  });
+});

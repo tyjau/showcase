@@ -1041,25 +1041,6 @@
       { "code": "BUSINESS", "name": "Business", "fallback": "€7", "desc": "Hire, develop and steer your teams.", "items": ["Everything in Starter", "Recruitment & talent pool", "Performance & career"], "cta": "Start free trial", "popular": true }
     ]
   },
-  "socialProof": {
-    "stats": [
-      { "value": "1,200+", "label": "companies" },
-      { "value": "40,000+", "label": "payslips / month" },
-      { "value": "38", "label": "countries covered" },
-      { "value": "99.9%", "label": "uptime" }
-    ],
-    "logosTitle": "Trusted by 1,200+ companies across 24 countries",
-    "logos": ["Atlantique Finance", "Sahel Télécom", "Groupe Mandela", "Kivu Logistics", "Banque Équatoriale", "Café des Volcans"],
-    "testimonialsTitle": "What our customers say",
-    "prev": "Previous",
-    "next": "Next",
-    "testimonials": [
-      { "quote": "SkyRH made our monthly payroll close three times faster.", "author": "Awa Diallo", "role": "Head of HR, Atlantique Finance" },
-      { "quote": "Finally CEMAC-compliant payroll without wrestling spreadsheets.", "author": "Jean-Marc Obiang", "role": "Administrative Director, Sahel Télécom" },
-      { "quote": "Employee self-service killed 80% of our HR email requests.", "author": "Fatou N'Diaye", "role": "HR Manager, Groupe Mandela" },
-      { "quote": "Rolled out across 4 countries in two weeks — the SkyRH team supported us end to end.", "author": "Marc Rossi", "role": "COO, Kivu Logistics" }
-    ]
-  },
   "cookieConsent": {
     "text": "We use cookies to measure traffic and improve your experience.",
     "accept": "Accept",
