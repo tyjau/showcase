@@ -12,7 +12,7 @@ test("careers — no opening published, spontaneous application stays", async ({
   await page.goto("/fr/careers");
   await expect(page.getByText(c.noJobs)).toBeVisible();
   await expect(page.getByRole("link", { name: c.apply })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: c.perksCta })).toHaveAttribute("href", /contact/??sujet=candidature/);
+  await expect(page.getByRole("link", { name: c.perksCta })).toHaveAttribute("href", /sujet=candidature$/);
   await page.screenshot({ path: "tests/visual/__captures__/l4/careers.png", fullPage: true });
 });
 
