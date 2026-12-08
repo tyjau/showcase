@@ -36,7 +36,6 @@ type FooterDict = {
   partners: string;
   guides: string;
   security: string;
-  status: string;
   trust: string;
   rights: string;
 };
@@ -127,7 +126,6 @@ export function SiteFooter({
               [dict.guides, `/${lang}/resources`],
               [dict.trust, `/${lang}/trust`],
               [dict.security, `/${lang}/legal/security`],
-              [dict.status, `/${lang}/status`],
             ]}
           />
         </div>

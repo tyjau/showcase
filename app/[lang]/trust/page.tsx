@@ -76,13 +76,6 @@ export default async function TrustPage(props: { params: Promise<{ lang: string 
             );
           })}
         </div>
-        <p className="mt-6 text-center text-sm text-muted">
-          {p.availabilityNote}{" "}
-          <Link href={`/${lang}/status`} className="font-semibold text-sky-text hover:underline">
-            {p.availabilityLink}
-          </Link>
-          .
-        </p>
       </section>
 
       {/* CONFIDENTIALITÉ & RGPD */}

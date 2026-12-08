@@ -19,14 +19,6 @@ test("careers — team filter narrows the job list", async ({ page }) => {
   await page.screenshot({ path: "tests/visual/__captures__/l4/careers.png", fullPage: true });
 });
 
-test("status — every service of the dictionary is listed", async ({ page }) => {
-  await page.goto("/fr/status");
-  for (const service of fr.statusPage.services) {
-    await expect(page.getByText(service.name, { exact: true })).toBeVisible();
-  }
-  await page.screenshot({ path: "tests/visual/__captures__/l4/status.png", fullPage: true });
-});
-
 test("partners — 'Devenir partenaire' routes to the application form", async ({ page }) => {
   await page.goto("/fr/partners");
   await expect(page.locator('a[href*="/become-partner"]')).toHaveCount(1);

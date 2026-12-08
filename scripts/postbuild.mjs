@@ -75,7 +75,7 @@ console.log(`[postbuild] wrote out/index.html (root locale gateway → ${BASE}/$
 //    donc SITE les préfixe directement. Pages d'auth/utilitaires exclues.
 const SITE = (process.env.SITE_URL || process.env.FRONT_SMOKE_URL || "").replace(/\/+$/, "");
 if (SITE) {
-  const EXCLUDE = new Set(["login", "signup", "account", "partner", "forgot-password", "status"]);
+  const EXCLUDE = new Set(["login", "signup", "account", "partner", "forgot-password"]);
   // Map chemin-relatif-à-la-locale ("" = accueil, "features/MGMT00"…) → locales présentes, pour émettre
   // les alternates hreflang : Google veut chaque version listée avec le set complet + un x-default.
   const byPath = new Map();

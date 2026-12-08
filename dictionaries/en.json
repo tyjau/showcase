@@ -13,7 +13,6 @@
       "signup": "Start free trial",
       "login": "Sign in",
       "contact": "Contact",
-      "status": "Status",
       "careers": "Careers"
     }
   },
@@ -356,37 +355,6 @@
     ],
     "demoTitle": "Prefer a live demo?",
     "demoCta": "Book a slot"
-  },
-  "statusPage": {
-    "title": "SkyRH service status",
-    "lastUpdate": "Last updated: today at 09:42 (UTC+1)",
-    "subscribe": "Subscribe to alerts",
-    "bannerTitle": "All systems operational",
-    "bannerSub": "Global uptime 99.98% over the last 90 days.",
-    "services": [
-      { "name": "Web app & self-service portal", "desc": "app.skyrh.com", "uptime": "99.99%" },
-      { "name": "API & integrations", "desc": "api.skyrh.com", "uptime": "99.98%" },
-      { "name": "Payroll engine & payslips", "desc": "Calculation, closing, filings", "uptime": "100%" },
-      { "name": "Authentication & SSO", "desc": "auth.skyrh.com", "uptime": "99.99%" },
-      { "name": "Notifications (email & SMS)", "desc": "Alerts, reminders, approvals", "uptime": "99.95%" },
-      { "name": "Document storage", "desc": "Contracts, receipts, exports", "uptime": "100%" }
-    ],
-    "metrics": [
-      { "label": "90-day uptime", "value": "99.98%", "note": "above target" },
-      { "label": "API response time", "value": "182 ms", "note": "stable median" },
-      { "label": "Incidents (30d)", "value": "0", "note": "none ongoing" }
-    ],
-    "historyTitle": "Incident history",
-    "resolved": "Resolved",
-    "durationLabel": "Duration",
-    "impactLabel": "Impact",
-    "incidents": [
-      { "title": "Elevated latency on email notifications", "date": "Feb 14, 2026", "body": "A traffic spike slowed email delivery during the morning. Capacity scaled up and the queue drained.", "duration": "38 min", "impact": "Delayed notifications" },
-      { "title": "Scheduled maintenance — payroll engine", "date": "Feb 2, 2026", "body": "A calculation-engine update was rolled out outside business hours. No user-facing downtime.", "duration": "1 h 10", "impact": "None (maintenance)" },
-      { "title": "Intermittent API errors", "date": "Jan 21, 2026", "body": "A deployment caused occasional 5xx errors. Rolled back and the fix was redeployed.", "duration": "22 min", "impact": "API partially degraded" }
-    ],
-    "closing": "No incident in progress.",
-    "closingLink": "See our security commitment"
   },
   "careersPage": {
     "eyebrow": "Careers",
@@ -821,8 +789,6 @@
       { "title": "Access control", "desc": "Role-based access control (RBAC) governs who can see and do what, down to each workspace." },
       { "title": "Availability", "desc": "We run the service to be reliable and transparent about its status." }
     ],
-    "availabilityNote": "Follow real-time service status on our",
-    "availabilityLink": "status page",
     "privacyTitle": "Privacy & GDPR",
     "privacyBody": "We build with privacy by design: analytics run under GDPR-compliant consent (cookieless until you accept), personal data is processed only to deliver the service, and you stay in control of your data. The full details are in our privacy policy.",
     "privacyLink": "Read the privacy policy",
@@ -1115,7 +1081,6 @@
     "partners": "Partners",
     "guides": "Guides",
     "security": "Security",
-    "status": "Status",
     "trust": "Trust Center",
     "compare": "Comparisons",
     "solutions": "By country",

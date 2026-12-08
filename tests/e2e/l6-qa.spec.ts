@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const PAGES = [
   "/fr", "/fr/features", "/fr/pricing", "/fr/platform", "/fr/enterprise", "/fr/company",
-  "/fr/resources", "/fr/help", "/fr/legal/terms", "/fr/contact", "/fr/status", "/fr/careers",
+  "/fr/resources", "/fr/help", "/fr/legal/terms", "/fr/contact", "/fr/careers",
   "/fr/partners", "/fr/signup", "/fr/login", "/fr/become-partner", "/fr/partner/login",
 ];
 

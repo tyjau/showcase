@@ -13,7 +13,6 @@
       "signup": "Essai gratuit",
       "login": "Connexion",
       "contact": "Contact",
-      "status": "Statut",
       "careers": "Carrières"
     }
   },
@@ -356,37 +355,6 @@
     ],
     "demoTitle": "Préférez une démo en direct ?",
     "demoCta": "Réserver un créneau"
-  },
-  "statusPage": {
-    "title": "État des services SkyRH",
-    "lastUpdate": "Dernière mise à jour : aujourd'hui à 09:42 (UTC+1)",
-    "subscribe": "S'abonner aux alertes",
-    "bannerTitle": "Tous les systèmes sont opérationnels",
-    "bannerSub": "Disponibilité globale 99,98 % sur les 90 derniers jours.",
-    "services": [
-      { "name": "Application web & portail self-service", "desc": "app.skyrh.com", "uptime": "99,99 %" },
-      { "name": "API & intégrations", "desc": "api.skyrh.com", "uptime": "99,98 %" },
-      { "name": "Moteur de paie & bulletins", "desc": "Calcul, clôture, déclarations", "uptime": "100 %" },
-      { "name": "Authentification & SSO", "desc": "auth.skyrh.com", "uptime": "99,99 %" },
-      { "name": "Notifications (e-mail & SMS)", "desc": "Alertes, relances, validations", "uptime": "99,95 %" },
-      { "name": "Stockage des documents", "desc": "Contrats, justificatifs, exports", "uptime": "100 %" }
-    ],
-    "metrics": [
-      { "label": "Disponibilité 90 j", "value": "99,98 %", "note": "au-dessus de la cible" },
-      { "label": "Temps de réponse API", "value": "182 ms", "note": "médiane stable" },
-      { "label": "Incidents (30 j)", "value": "0", "note": "aucun en cours" }
-    ],
-    "historyTitle": "Historique des incidents",
-    "resolved": "Résolu",
-    "durationLabel": "Durée",
-    "impactLabel": "Impact",
-    "incidents": [
-      { "title": "Latence élevée sur les notifications e-mail", "date": "14 févr. 2026", "body": "Un pic de trafic a ralenti l'envoi des e-mails pendant la matinée. Capacité augmentée et file d'attente vidée.", "duration": "38 min", "impact": "Notifications retardées" },
-      { "title": "Maintenance planifiée — moteur de paie", "date": "2 févr. 2026", "body": "Mise à jour du moteur de calcul déployée hors heures ouvrées. Aucune interruption de service côté utilisateurs.", "duration": "1 h 10", "impact": "Aucun (maintenance)" },
-      { "title": "Erreurs intermittentes sur l'API", "date": "21 janv. 2026", "body": "Un déploiement a provoqué des erreurs 5xx ponctuelles. Rollback effectué et correctif redéployé.", "duration": "22 min", "impact": "API partiellement dégradée" }
-    ],
-    "closing": "Aucun incident en cours.",
-    "closingLink": "Voir notre engagement sécurité"
   },
   "careersPage": {
     "eyebrow": "Carrières",
@@ -821,8 +789,6 @@
       { "title": "Contrôle d'accès", "desc": "Le contrôle d'accès par rôle (RBAC) régit qui peut voir et faire quoi, jusqu'à chaque espace de travail." },
       { "title": "Disponibilité", "desc": "Nous exploitons le service pour qu'il soit fiable et transparent sur son état." }
     ],
-    "availabilityNote": "Suivez l'état du service en temps réel sur notre",
-    "availabilityLink": "page de statut",
     "privacyTitle": "Confidentialité & RGPD",
     "privacyBody": "Nous concevons selon le principe de privacy by design : l'analytics fonctionne sous consentement conforme au RGPD (sans cookie tant que vous n'acceptez pas), les données personnelles ne sont traitées que pour fournir le service, et vous gardez le contrôle de vos données. Le détail figure dans notre politique de confidentialité.",
     "privacyLink": "Lire la politique de confidentialité",
@@ -1115,7 +1081,6 @@
     "partners": "Partenaires",
     "guides": "Guides",
     "security": "Sécurité",
-    "status": "Statut",
     "trust": "Trust Center",
     "compare": "Comparatifs",
     "solutions": "Solutions par pays",
