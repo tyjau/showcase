@@ -44,6 +44,9 @@ export function chargerGa(id: string = GA_ID): void {
   if (!id || typeof window === "undefined" || document.getElementById("ga-js")) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
+    // gtag.js ne reconnait une commande que si l element pousse est l objet Arguments : un tableau (parametres rest) serait
+    // ignore et aucune mesure ne partirait. C est la forme du fragment officiel de Google.
+    // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
   window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
