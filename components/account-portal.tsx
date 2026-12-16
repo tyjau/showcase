@@ -45,20 +45,20 @@ type Invoice = {
   status: string;
 };
 
-function StatusChip({ status }: { status: string }) {
+function StatusChip({ status, label }: { status: string; label: string }) {
   const cls: Record<string, string> = {
     paid: "bg-ok-bg text-ok-fg",
     issued: "bg-info-bg text-info-fg",
   };
   return (
     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls[status] ?? "bg-mist text-muted"}`}>
-      {status}
+      {label}
     </span>
   );
 }
 
 // Factures tab — invoice list + per-row PDF download (#6, base64 → Blob → download).
-function InvoicesTab({ dict }: { dict: Dict }) {
+export function InvoicesTab({ dict }: { dict: Dict }) {
   const lang = (usePathname() || "").split("/")[1] === "en" ? "en" : "fr";
   const money = (n: number, c: string) => formatRate(n, c, lang);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -146,7 +146,7 @@ function InvoicesTab({ dict }: { dict: Dict }) {
               <td className="px-4 py-2.5 text-right text-muted">{money(inv.paid, inv.currency)}</td>
               <td className="px-4 py-2.5 text-right font-semibold">{money(inv.outstanding, inv.currency)}</td>
               <td className="px-4 py-2.5">
-                <StatusChip status={inv.status} />
+                <StatusChip status={inv.status} label={dict[`invStatus_${inv.status}`] ?? inv.status} />
               </td>
               <td className="px-4 py-2.5 text-right">
                 <div className="flex justify-end gap-3">
