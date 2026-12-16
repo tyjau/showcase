@@ -16,7 +16,7 @@ type TicketRow = {
 type Message = { id: number; author: string; body: string; created_at: string };
 type TicketDetail = TicketRow & { messages: Message[] };
 
-function StatusChip({ status }: { status: string }) {
+function StatusChip({ status, dict }: { status: string; dict: Dict }) {
   const cls: Record<string, string> = {
     open: "bg-info-bg text-info-fg",
     pending: "bg-warn-bg text-warn-fg",
@@ -25,7 +25,7 @@ function StatusChip({ status }: { status: string }) {
   };
   return (
     <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls[status] ?? "bg-mist text-muted"}`}>
-      {status}
+      {dict[`supStatus_${status}`] ?? status}
     </span>
   );
 }
@@ -124,7 +124,7 @@ export function SupportSection({ dict }: { dict: Dict }) {
         </button>
         <div className="mt-3 flex items-center gap-3">
           <h2 className="text-lg font-bold text-heading">{active.subject}</h2>
-          <StatusChip status={active.status} />
+          <StatusChip status={active.status} dict={dict} />
         </div>
         <div className="mt-4 space-y-3">
           {active.messages.map((m) => (
@@ -230,7 +230,7 @@ export function SupportSection({ dict }: { dict: Dict }) {
                   {t.updated_at} · {t.message_count} msg
                 </span>
               </span>
-              <StatusChip status={t.status} />
+              <StatusChip status={t.status} dict={dict} />
             </button>
           ))}
         </div>
